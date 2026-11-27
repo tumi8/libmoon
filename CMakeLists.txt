@@ -50,6 +50,7 @@ INCLUDE_DIRECTORIES(
 	${CMAKE_CURRENT_SOURCE_DIR}/deps/dpdk/x86_64-native-linux-gcc/include
 	${CMAKE_CURRENT_SOURCE_DIR}/deps/dpdk/lib/ethdev
 	${CMAKE_CURRENT_SOURCE_DIR}/deps/dpdk/lib/eal/include
+	${CMAKE_CURRENT_SOURCE_DIR}/deps/dpdk/lib/security
 	${CMAKE_CURRENT_SOURCE_DIR}/deps/dpdk/drivers/net/bnxt
 	${CMAKE_CURRENT_SOURCE_DIR}/deps/dpdk/drivers/net/intel/ixgbe/base
 	${CMAKE_CURRENT_SOURCE_DIR}/deps/dpdk/drivers/net/intel/ixgbe

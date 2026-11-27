@@ -1262,9 +1262,6 @@ enum rte_flow_item_type {
 };
 
 /**
- * @warning
- * @b EXPERIMENTAL: this API may change without prior notice.
- *
  * QUOTA state.
  *
  * @see struct rte_flow_item_quota
@@ -1482,9 +1479,6 @@ struct rte_flow_item_ipv6 {
 /** Default mask for RTE_FLOW_ITEM_TYPE_IPV6. */
 
 /**
- * @warning
- * @b EXPERIMENTAL: this structure may change without prior notice.
- *
  * RTE_FLOW_ITEM_TYPE_IPV6_ROUTING_EXT.
  *
  * Matches an IPv6 routing extension header.
@@ -2005,9 +1999,6 @@ struct rte_flow_item_pppoe_proto_id {
 /** Default mask for RTE_FLOW_ITEM_TYPE_PPPOE_PROTO_ID. */
 
 /**
- * @warning
- * @b EXPERIMENTAL: this structure may change without prior notice
- *
  * RTE_FLOW_ITEM_TYPE_TAG
  *
  * Matches a specified tag value at the specified index.
@@ -2032,9 +2023,6 @@ struct rte_flow_item_l2tpv3oip {
 
 
 /**
- * @warning
- * @b EXPERIMENTAL: this structure may change without prior notice
- *
  * RTE_FLOW_ITEM_TYPE_MARK
  *
  * Matches an arbitrary integer value which was set using the ``MARK`` action
@@ -2056,9 +2044,6 @@ struct rte_flow_item_mark {
 /** Default mask for RTE_FLOW_ITEM_TYPE_MARK. */
 
 /**
- * @warning
- * @b EXPERIMENTAL: this structure may change without prior notice
- *
  * RTE_FLOW_ITEM_TYPE_NSH
  *
  * Match network service header (NSH), RFC 8300
@@ -2079,9 +2064,6 @@ struct rte_flow_item_nsh {
 /** Default mask for RTE_FLOW_ITEM_TYPE_NSH. */
 
 /**
- * @warning
- * @b EXPERIMENTAL: this structure may change without prior notice
- *
  * RTE_FLOW_ITEM_TYPE_IGMP
  *
  * Match Internet Group Management Protocol (IGMP), RFC 2236
@@ -2096,9 +2078,6 @@ struct rte_flow_item_igmp {
 /** Default mask for RTE_FLOW_ITEM_TYPE_IGMP. */
 
 /**
- * @warning
- * @b EXPERIMENTAL: this structure may change without prior notice
- *
  * RTE_FLOW_ITEM_TYPE_AH
  *
  * Match IP Authentication Header (AH), RFC 4302
@@ -2114,9 +2093,6 @@ struct rte_flow_item_ah {
 /** Default mask for RTE_FLOW_ITEM_TYPE_AH. */
 
 /**
- * @warning
- * @b EXPERIMENTAL: this structure may change without prior notice
- *
  * RTE_FLOW_ITEM_TYPE_PFCP
  *
  * Match PFCP Header
@@ -2131,9 +2107,6 @@ struct rte_flow_item_pfcp {
 /** Default mask for RTE_FLOW_ITEM_TYPE_PFCP. */
 
 /**
- * @warning
- * @b EXPERIMENTAL: this structure may change without prior notice
- *
  * RTE_FLOW_ITEM_TYPE_ECPRI
  *
  * Match eCPRI Header
@@ -2159,9 +2132,6 @@ struct rte_flow_item_geneve_opt {
 /** Default mask for RTE_FLOW_ITEM_TYPE_GENEVE_OPT. */
 
 /**
- * @warning
- * @b EXPERIMENTAL: this structure may change without prior notice
- *
  * RTE_FLOW_ITEM_TYPE_INTEGRITY
  *
  * Match on packet integrity check result.
@@ -2175,9 +2145,6 @@ struct rte_flow_item_integrity {
 };
 
 /**
- * @warning
- * @b EXPERIMENTAL: this structure may change without prior notice
- *
  * RTE_FLOW_ITEM_TYPE_CONNTRACK
  *
  * Matches the state of a packet after it passed the connection tracking
@@ -2202,9 +2169,6 @@ struct rte_flow_item_ethdev {
 /** Default mask for items based on struct rte_flow_item_ethdev */
 
 /**
- * @warning
- * @b EXPERIMENTAL: this structure may change without prior notice
- *
  * RTE_FLOW_ITEM_TYPE_L2TPV2
  *
  * Matches L2TPv2 Header
@@ -2216,9 +2180,6 @@ struct rte_flow_item_l2tpv2 {
 /** Default mask for RTE_FLOW_ITEM_TYPE_L2TPV2. */
 
 /**
- * @warning
- * @b EXPERIMENTAL: this structure may change without prior notice
- *
  * RTE_FLOW_ITEM_TYPE_PPP
  *
  * Matches PPP Header
@@ -2241,9 +2202,6 @@ struct rte_flow_item_ib_bth {
 /** Default mask for RTE_FLOW_ITEM_TYPE_IB_BTH. */
 
 /**
- * @warning
- * @b EXPERIMENTAL: this structure may change without prior notice.
- *
  * RTE_FLOW_ITEM_TYPE_RANDOM
  *
  * Matches a random value.
@@ -2295,9 +2253,6 @@ struct rte_flow_item {
 };
 
 /**
- * @warning
- * @b EXPERIMENTAL: this structure may change without prior notice
- *
  * RTE_FLOW_ITEM_TYPE_FLEX
  *
  * Matches a specified set of fields within the network protocol
@@ -2380,9 +2335,7 @@ enum rte_flow_item_flex_tunnel_mode {
 };
 
 /**
- *
- * @warning
- * @b EXPERIMENTAL: this structure may change without prior notice
+ * Description of a single field of a flex item.
  */
 struct rte_flow_item_flex_field {
 	/** Defines how match field offset is calculated over the packet. */
@@ -2397,8 +2350,7 @@ struct rte_flow_item_flex_field {
 };
 
 /**
- * @warning
- * @b EXPERIMENTAL: this structure may change without prior notice
+ * Description of a link between a flex item and its neighbour headers.
  */
 struct rte_flow_item_flex_link {
 	/**
@@ -2415,8 +2367,7 @@ struct rte_flow_item_flex_link {
 };
 
 /**
- * @warning
- * @b EXPERIMENTAL: this structure may change without prior notice
+ * Flex item configuration: field descriptions and neighbour links.
  */
 struct rte_flow_item_flex_conf {
 	/**
@@ -2476,9 +2427,6 @@ struct rte_flow_item_meter_color {
 /** Default mask for RTE_FLOW_ITEM_TYPE_METER_COLOR. */
 
 /**
- * @warning
- * @b EXPERIMENTAL: this structure may change without prior notice
- *
  * RTE_FLOW_ITEM_TYPE_AGGR_AFFINITY
  *
  * For multiple ports aggregated to a single DPDK port,
@@ -2581,9 +2529,6 @@ enum rte_flow_field_id {
 };
 
 /**
- * @warning
- * @b EXPERIMENTAL: this structure may change without prior notice.
- *
  * Packet header field descriptions, used by RTE_FLOW_ACTION_TYPE_MODIFY_FIELD
  * and RTE_FLOW_ITEM_TYPE_COMPARE.
  */
@@ -3349,7 +3294,7 @@ enum rte_flow_action_type {
 	 *
 	 * Using rte_eth_cman_config_set(), the application
 	 * can configure ethdev Rx queue's congestion mechanism.
-	 * This flow action allows to skip the congestion configuration
+	 * This flow action allows skipping the congestion configuration
 	 * applied to the given ethdev Rx queue.
 	 */
 	RTE_FLOW_ACTION_TYPE_SKIP_CMAN,
@@ -3407,9 +3352,6 @@ enum rte_flow_action_type {
 };
 
 /**
- * @warning
- * @b EXPERIMENTAL: this API may change without prior notice.
- *
  * QUOTA operational mode.
  *
  * @see struct rte_flow_action_quota
@@ -3421,9 +3363,6 @@ enum rte_flow_quota_mode {
 };
 
 /**
- * @warning
- * @b EXPERIMENTAL: this API may change without prior notice.
- *
  * Create QUOTA action.
  *
  * @see RTE_FLOW_ACTION_TYPE_QUOTA
@@ -3434,9 +3373,6 @@ struct rte_flow_action_quota {
 };
 
 /**
- * @warning
- * @b EXPERIMENTAL: this API may change without prior notice.
- *
  * Query indirect QUOTA action.
  *
  * @see RTE_FLOW_ACTION_TYPE_QUOTA
@@ -3446,9 +3382,6 @@ struct rte_flow_query_quota {
 };
 
 /**
- * @warning
- * @b EXPERIMENTAL: this API may change without prior notice.
- *
  * Indirect QUOTA update operations.
  *
  * @see struct rte_flow_update_quota
@@ -3459,9 +3392,6 @@ enum rte_flow_update_quota_op {
 };
 
 /**
- * @warning
- * @b EXPERIMENTAL: this API may change without prior notice.
- *
  * @see RTE_FLOW_ACTION_TYPE_QUOTA
  *
  * Update indirect QUOTA action.
@@ -3486,9 +3416,6 @@ struct rte_flow_action_mark {
 };
 
 /**
- * @warning
- * @b EXPERIMENTAL: this structure may change without prior notice
- *
  * RTE_FLOW_ACTION_TYPE_JUMP
  *
  * Redirects packets to a group on the current device.
@@ -3511,9 +3438,6 @@ struct rte_flow_action_queue {
 };
 
 /**
- * @warning
- * @b EXPERIMENTAL: this structure may change without prior notice
- *
  * RTE_FLOW_ACTION_TYPE_AGE
  *
  * Report flow as aged-out if timeout passed without any matching
@@ -3545,9 +3469,6 @@ struct rte_flow_query_age {
 };
 
 /**
- * @warning
- * @b EXPERIMENTAL: this structure may change without prior notice
- *
  * RTE_FLOW_ACTION_TYPE_AGE
  *
  * Update indirect AGE action attributes:
@@ -3572,9 +3493,6 @@ struct rte_flow_update_age {
 };
 
 /**
- * @warning
- * @b EXPERIMENTAL: this structure may change without prior notice
- *
  * RTE_FLOW_ACTION_TYPE_COUNT
  *
  * Adds a counter action to a matched flow.
@@ -3751,9 +3669,6 @@ enum rte_flow_nat64_type {
 };
 
 /**
- * @warning
- * @b EXPERIMENTAL: this structure may change without prior notice.
- *
  * RTE_FLOW_ACTION_TYPE_NAT64
  *
  * Specify the NAT64 translation type.
@@ -3813,9 +3728,6 @@ struct rte_flow_action_of_push_mpls {
 };
 
 /**
- * @warning
- * @b EXPERIMENTAL: this structure may change without prior notice
- *
  * RTE_FLOW_ACTION_TYPE_VXLAN_ENCAP
  *
  * VXLAN tunnel end-point encapsulation data definition
@@ -3847,9 +3759,6 @@ struct rte_flow_action_vxlan_encap {
 };
 
 /**
- * @warning
- * @b EXPERIMENTAL: this structure may change without prior notice
- *
  * RTE_FLOW_ACTION_TYPE_NVGRE_ENCAP
  *
  * NVGRE tunnel end-point encapsulation data definition
@@ -3880,9 +3789,6 @@ struct rte_flow_action_nvgre_encap {
 };
 
 /**
- * @warning
- * @b EXPERIMENTAL: this structure may change without prior notice
- *
  * RTE_FLOW_ACTION_TYPE_RAW_ENCAP
  *
  * Raw tunnel end-point encapsulation data definition.
@@ -3905,9 +3811,6 @@ struct rte_flow_action_raw_encap {
 };
 
 /**
- * @warning
- * @b EXPERIMENTAL: this structure may change without prior notice
- *
  * RTE_FLOW_ACTION_TYPE_RAW_DECAP
  *
  * Raw tunnel end-point decapsulation data definition.
@@ -3925,9 +3828,6 @@ struct rte_flow_action_raw_decap {
 };
 
 /**
- * @warning
- * @b EXPERIMENTAL: this structure may change without prior notice
- *
  * RTE_FLOW_ACTION_TYPE_SET_IPV4_SRC
  * RTE_FLOW_ACTION_TYPE_SET_IPV4_DST
  *
@@ -3940,9 +3840,6 @@ struct rte_flow_action_set_ipv4 {
 };
 
 /**
- * @warning
- * @b EXPERIMENTAL: this structure may change without prior notice
- *
  * RTE_FLOW_ACTION_TYPE_SET_IPV6_SRC
  * RTE_FLOW_ACTION_TYPE_SET_IPV6_DST
  *
@@ -3955,9 +3852,6 @@ struct rte_flow_action_set_ipv6 {
 };
 
 /**
- * @warning
- * @b EXPERIMENTAL: this structure may change without prior notice.
- *
  * RTE_FLOW_ACTION_TYPE_IPV6_EXT_PUSH
  *
  * Valid flow definition for RTE_FLOW_ACTION_TYPE_IPV6_EXT_PUSH include:
@@ -3973,9 +3867,6 @@ struct rte_flow_action_ipv6_ext_push {
 };
 
 /**
- * @warning
- * @b EXPERIMENTAL: this structure may change without prior notice.
- *
  * RTE_FLOW_ACTION_TYPE_IPV6_EXT_REMOVE
  *
  * Valid flow definition for RTE_FLOW_ACTION_TYPE_IPV6_EXT_REMOVE include:
@@ -3987,9 +3878,6 @@ struct rte_flow_action_ipv6_ext_remove {
 };
 
 /**
- * @warning
- * @b EXPERIMENTAL: this structure may change without prior notice
- *
  * RTE_FLOW_ACTION_TYPE_SET_TP_SRC
  * RTE_FLOW_ACTION_TYPE_SET_TP_DST
  *
@@ -4020,9 +3908,6 @@ struct rte_flow_action_set_mac {
 };
 
 /**
- * @warning
- * @b EXPERIMENTAL: this structure may change without prior notice
- *
  * RTE_FLOW_ACTION_TYPE_SET_TAG
  *
  * Set a tag which is a transient data used during flow matching. This is not
@@ -4035,9 +3920,6 @@ struct rte_flow_action_set_tag {
 };
 
 /**
- * @warning
- * @b EXPERIMENTAL: this structure may change without prior notice
- *
  * RTE_FLOW_ACTION_TYPE_SET_META
  *
  * Set metadata. Metadata set by mbuf metadata dynamic field with
@@ -4070,9 +3952,6 @@ struct rte_flow_action_set_dscp {
 };
 
 /**
- * @warning
- * @b EXPERIMENTAL: this structure may change without prior notice
- *
  * RTE_FLOW_ACTION_TYPE_INDIRECT
  *
  * Opaque type returned after successfully creating an indirect action object.
@@ -4120,9 +3999,6 @@ enum rte_flow_conntrack_tcp_last_index {
 };
 
 /**
- * @warning
- * @b EXPERIMENTAL: this structure may change without prior notice
- *
  * Configuration parameters for each direction of a TCP connection.
  * All fields should be in host byte order.
  * If needed, driver should convert all fields to network byte order
@@ -4157,9 +4033,6 @@ struct rte_flow_tcp_dir_param {
 };
 
 /**
- * @warning
- * @b EXPERIMENTAL: this structure may change without prior notice
- *
  * RTE_FLOW_ACTION_TYPE_CONNTRACK
  *
  * Configuration and initial state for the connection tracking module.
@@ -4238,9 +4111,6 @@ struct rte_flow_modify_conntrack {
 };
 
 /**
- * @warning
- * @b EXPERIMENTAL: this structure may change without prior notice
- *
  * RTE_FLOW_ACTION_TYPE_METER_COLOR
  *
  * The meter color should be set in the packet meta-data
@@ -4269,9 +4139,6 @@ enum rte_flow_modify_op {
 };
 
 /**
- * @warning
- * @b EXPERIMENTAL: this structure may change without prior notice
- *
  * RTE_FLOW_ACTION_TYPE_MODIFY_FIELD
  *
  * Modify a destination header field according to the specified
@@ -4340,9 +4207,6 @@ struct rte_flow_indirect_update_flow_meter_mark {
 };
 
 /**
- * @warning
- * @b EXPERIMENTAL: this structure may change without prior notice.
- *
  * Program action argument configuration parameters.
  *
  * For each action argument, its *size* must be non-zero and its *value* must
@@ -4360,9 +4224,6 @@ struct rte_flow_action_prog_argument {
 };
 
 /**
- * @warning
- * @b EXPERIMENTAL: this structure may change without prior notice.
- *
  * RTE_FLOW_ACTION_TYPE_PROG
  *
  * Program action configuration parameters.
@@ -4394,13 +4255,9 @@ rte_flow_dynf_metadata_set(struct rte_mbuf *m, uint32_t v)
 }
 
 /**
- * @warning
- * @b EXPERIMENTAL: this structure may change without prior notice
- *
  * RTE_FLOW_ACTION_TYPE_JUMP_TO_TABLE_INDEX
  *
  * Redirects packets to a particular index in a flow table.
- *
  */
 struct rte_flow_action_jump_to_table_index {
 	struct rte_flow_template_table *table;
@@ -4442,9 +4299,6 @@ struct rte_flow_meter_profile;
 struct rte_flow_meter_policy;
 
 /**
- * @warning
- * @b EXPERIMENTAL: this structure may change without prior notice
- *
  * RTE_FLOW_ACTION_TYPE_SAMPLE
  *
  * Adds a sample action to a matched flow.
@@ -4685,12 +4539,42 @@ enum rte_flow_conv_op {
 	 *   @code const char ** @endcode
 	 */
 	RTE_FLOW_CONV_OP_ACTION_NAME_PTR,
+
+	/**
+	 * Convert item type to pointer to its default mask.
+	 *
+	 * Writes a pointer to rte_flow_item_{name}_mask to @p dst,
+	 * or NULL if the item type has no default mask. The mask itself is not
+	 * copied; instead, a unique pointer to an internal static constant
+	 * storage is written to @p dst.
+	 *
+	 * - @p src type:
+	 *   @code (const void *)enum rte_flow_item_type @endcode
+	 * - @p dst type:
+	 *   @code const void ** @endcode
+	 */
+	RTE_FLOW_CONV_OP_ITEM_DEFAULT_MASK_PTR,
+
+	/**
+	 * Retrieve the fixed size of an item specification structure.
+	 *
+	 * Writes the size of the item specification structure to @p dst,
+	 * or zero for known item types without one. Does not include
+	 * variable-length or externally referenced data (for example, RAW
+	 * pattern bytes). Unknown and PMD-private item types return an error.
+	 *
+	 * No output is written if @p size is smaller than sizeof(size_t).
+	 * The return value is sizeof(size_t), not the item structure size.
+	 *
+	 * - @p src type:
+	 *   @code (const void *)(uintptr_t)enum rte_flow_item_type @endcode
+	 * - @p dst type:
+	 *   @code size_t * @endcode
+	 */
+	RTE_FLOW_CONV_OP_ITEM_SIZE,
 };
 
 /**
- * @warning
- * @b EXPERIMENTAL: this API may change without prior notice.
- *
  * Dump hardware internal representation information of
  * rte flow to file.
  *
@@ -5115,9 +4999,6 @@ rte_flow_get_aged_flows(uint16_t port_id, void **contexts,
 			uint32_t nb_contexts, struct rte_flow_error *error);
 
 /**
- * @warning
- * @b EXPERIMENTAL: this API may change without prior notice.
- *
  * Get aged-out flows of a given port on the given flow queue.
  *
  * If application configure port attribute with RTE_FLOW_PORT_FLAG_STRICT_QUEUE,
@@ -5179,9 +5060,6 @@ struct rte_flow_indir_action_conf {
 };
 
 /**
- * @warning
- * @b EXPERIMENTAL: this API may change without prior notice.
- *
  * Create an indirect action object that can be used in flow rules
  * via its handle.
  * The created object handle has single state and configuration
@@ -5212,9 +5090,6 @@ rte_flow_action_handle_create(uint16_t port_id,
 			      struct rte_flow_error *error);
 
 /**
- * @warning
- * @b EXPERIMENTAL: this API may change without prior notice.
- *
  * Destroy indirect action by handle.
  *
  * @param[in] port_id
@@ -5239,9 +5114,6 @@ rte_flow_action_handle_destroy(uint16_t port_id,
 			       struct rte_flow_error *error);
 
 /**
- * @warning
- * @b EXPERIMENTAL: this API may change without prior notice.
- *
  * Update in-place the action configuration and / or state pointed
  * by action *handle* with the configuration provided as *update* argument.
  * The update of the action configuration effects all flow rules reusing
@@ -5278,9 +5150,6 @@ rte_flow_action_handle_update(uint16_t port_id,
 			      struct rte_flow_error *error);
 
 /**
- * @warning
- * @b EXPERIMENTAL: this API may change without prior notice.
- *
  * Query the direct action by corresponding indirect action object handle.
  *
  * Retrieve action-specific data such as counters.
@@ -5531,9 +5400,6 @@ rte_flow_pick_transfer_proxy(uint16_t port_id, uint16_t *proxy_port_id,
 			     struct rte_flow_error *error);
 
 /**
- * @warning
- * @b EXPERIMENTAL: this API may change without prior notice.
- *
  * Create the flex item with specified configuration over
  * the Ethernet device.
  *
@@ -5573,9 +5439,6 @@ rte_flow_flex_item_release(uint16_t port_id,
 			   struct rte_flow_error *error);
 
 /**
- * @warning
- * @b EXPERIMENTAL: this API may change without prior notice.
- *
  * Information about flow engine resources.
  * The zero value means a resource is not supported.
  */
@@ -5616,9 +5479,6 @@ struct rte_flow_port_info {
 };
 
 /**
- * @warning
- * @b EXPERIMENTAL: this API may change without prior notice.
- *
  * Information about flow engine asynchronous queues.
  * The value only valid if @p port_attr.max_nb_queues is not zero.
  */
@@ -5630,9 +5490,6 @@ struct rte_flow_queue_info {
 };
 
 /**
- * @warning
- * @b EXPERIMENTAL: this API may change without prior notice.
- *
  * Get information about flow engine resources.
  *
  * @param port_id
@@ -5657,9 +5514,6 @@ rte_flow_info_get(uint16_t port_id,
 		  struct rte_flow_error *error);
 
 /**
- * @warning
- * @b EXPERIMENTAL: this API may change without prior notice.
- *
  * Flow engine resources settings.
  * The zero value means on demand resource allocations only.
  */
@@ -5700,9 +5554,6 @@ struct rte_flow_port_attr {
 };
 
 /**
- * @warning
- * @b EXPERIMENTAL: this API may change without prior notice.
- *
  * Flow engine asynchronous queues settings.
  * The value means default value picked by PMD.
  */
@@ -5714,9 +5565,6 @@ struct rte_flow_queue_attr {
 };
 
 /**
- * @warning
- * @b EXPERIMENTAL: this API may change without prior notice.
- *
  * Configure the port's flow API engine.
  *
  * This API can only be invoked before the application
@@ -5758,9 +5606,6 @@ rte_flow_configure(uint16_t port_id,
 struct rte_flow_pattern_template;
 
 /**
- * @warning
- * @b EXPERIMENTAL: this API may change without prior notice.
- *
  * Flow pattern template attributes.
  */
 struct rte_flow_pattern_template_attr {
@@ -5785,9 +5630,6 @@ struct rte_flow_pattern_template_attr {
 };
 
 /**
- * @warning
- * @b EXPERIMENTAL: this API may change without prior notice.
- *
  * Create flow pattern template.
  *
  * The pattern template defines common matching fields without values.
@@ -5818,9 +5660,6 @@ rte_flow_pattern_template_create(uint16_t port_id,
 		struct rte_flow_error *error);
 
 /**
- * @warning
- * @b EXPERIMENTAL: this API may change without prior notice.
- *
  * Destroy flow pattern template.
  *
  * This function may be called only when
@@ -5849,9 +5688,6 @@ rte_flow_pattern_template_destroy(uint16_t port_id,
 struct rte_flow_actions_template;
 
 /**
- * @warning
- * @b EXPERIMENTAL: this API may change without prior notice.
- *
  * Flow actions template attributes.
  */
 struct rte_flow_actions_template_attr {
@@ -5868,9 +5704,6 @@ struct rte_flow_actions_template_attr {
 };
 
 /**
- * @warning
- * @b EXPERIMENTAL: this API may change without prior notice.
- *
  * Create flow actions template.
  *
  * The actions template holds a list of action types without values.
@@ -5910,9 +5743,6 @@ rte_flow_actions_template_create(uint16_t port_id,
 		struct rte_flow_error *error);
 
 /**
- * @warning
- * @b EXPERIMENTAL: this API may change without prior notice.
- *
  * Destroy flow actions template.
  *
  * This function may be called only when
@@ -5941,9 +5771,6 @@ rte_flow_actions_template_destroy(uint16_t port_id,
 struct rte_flow_template_table;
 
 /**
- * @warning
- * @b EXPERIMENTAL: this API may change without prior notice.
- *
  * Template table flow rules insertion type.
  */
 enum rte_flow_table_insertion_type {
@@ -5962,9 +5789,6 @@ enum rte_flow_table_insertion_type {
 };
 
 /**
- * @warning
- * @b EXPERIMENTAL: this API may change without prior notice.
- *
  * Template table hash index calculation function.
  */
 enum rte_flow_table_hash_func {
@@ -5987,9 +5811,6 @@ enum rte_flow_table_hash_func {
 };
 
 /**
- * @warning
- * @b EXPERIMENTAL: this API may change without prior notice.
- *
  * Table attributes.
  */
 struct rte_flow_template_table_attr {
@@ -6021,9 +5842,6 @@ struct rte_flow_template_table_attr {
 };
 
 /**
- * @warning
- * @b EXPERIMENTAL: this API may change without prior notice.
- *
  * Query whether a table can be resized.
  *
  * @param port_id
@@ -6039,9 +5857,6 @@ rte_flow_template_table_resizable(uint16_t port_id,
 		const struct rte_flow_template_table_attr *tbl_attr);
 
 /**
- * @warning
- * @b EXPERIMENTAL: this API may change without prior notice.
- *
  * Create flow template table.
  *
  * A template table consists of multiple pattern templates and actions
@@ -6080,9 +5895,6 @@ rte_flow_template_table_create(uint16_t port_id,
 		struct rte_flow_error *error);
 
 /**
- * @warning
- * @b EXPERIMENTAL: this API may change without prior notice.
- *
  * Destroy flow template table.
  *
  * This function may be called only when
@@ -6105,9 +5917,6 @@ rte_flow_template_table_destroy(uint16_t port_id,
 		struct rte_flow_error *error);
 
 /**
- * @warning
- * @b EXPERIMENTAL: this API may change without prior notice.
- *
  * Set group miss actions.
  *
  * @param port_id
@@ -6133,9 +5942,6 @@ rte_flow_group_set_miss_actions(uint16_t port_id,
 				struct rte_flow_error *error);
 
 /**
- * @warning
- * @b EXPERIMENTAL: this API may change without prior notice.
- *
  * Asynchronous operation attributes.
  */
 struct rte_flow_op_attr {
@@ -6147,9 +5953,6 @@ struct rte_flow_op_attr {
 };
 
 /**
- * @warning
- * @b EXPERIMENTAL: this API may change without prior notice.
- *
  * Enqueue rule creation operation.
  *
  * @param port_id
@@ -6195,9 +5998,6 @@ rte_flow_async_create(uint16_t port_id,
 		      struct rte_flow_error *error);
 
 /**
- * @warning
- * @b EXPERIMENTAL: this API may change without prior notice.
- *
  * Enqueue rule creation operation.
  *
  * @param port_id
@@ -6238,9 +6038,6 @@ rte_flow_async_create_by_index(uint16_t port_id,
 			       struct rte_flow_error *error);
 
 /**
- * @warning
- * @b EXPERIMENTAL: this API may change without prior notice.
- *
  * Enqueue rule creation by index with pattern operation.
  * Packets are only matched if there is a rule inserted at the index.
  *
@@ -6291,9 +6088,6 @@ rte_flow_async_create_by_index_with_pattern(uint16_t port_id,
 					    struct rte_flow_error *error);
 
 /**
- * @warning
- * @b EXPERIMENTAL: this API may change without prior notice.
- *
  * Enqueue rule destruction operation.
  *
  * This function enqueues a destruction operation on the queue.
@@ -6328,9 +6122,6 @@ rte_flow_async_destroy(uint16_t port_id,
 		       struct rte_flow_error *error);
 
 /**
- * @warning
- * @b EXPERIMENTAL: this API may change without prior notice.
- *
  * Enqueue rule update operation.
  *
  * @param port_id
@@ -6366,9 +6157,6 @@ rte_flow_async_actions_update(uint16_t port_id,
 			      struct rte_flow_error *error);
 
 /**
- * @warning
- * @b EXPERIMENTAL: this API may change without prior notice.
- *
  * Push all internally stored rules to the HW.
  * Postponed rules are rules that were inserted with the postpone flag set.
  * Can be used to notify the HW about batch of rules prepared by the SW to
@@ -6391,9 +6179,6 @@ rte_flow_push(uint16_t port_id,
 	      struct rte_flow_error *error);
 
 /**
- * @warning
- * @b EXPERIMENTAL: this API may change without prior notice.
- *
  * Asynchronous operation status.
  */
 enum rte_flow_op_status {
@@ -6408,9 +6193,6 @@ enum rte_flow_op_status {
 };
 
 /**
- * @warning
- * @b EXPERIMENTAL: this API may change without prior notice.
- *
  * Asynchronous operation result.
  */
 struct rte_flow_op_result {
@@ -6425,9 +6207,6 @@ struct rte_flow_op_result {
 };
 
 /**
- * @warning
- * @b EXPERIMENTAL: this API may change without prior notice.
- *
  * Pull a rte flow operation.
  * The application must invoke this function in order to complete
  * the flow rule offloading and to retrieve the flow rule operation status.
@@ -6457,9 +6236,6 @@ rte_flow_pull(uint16_t port_id,
 	      struct rte_flow_error *error);
 
 /**
- * @warning
- * @b EXPERIMENTAL: this API may change without prior notice.
- *
  * Enqueue indirect action creation operation.
  * @see rte_flow_action_handle_create
  *
@@ -6492,9 +6268,6 @@ rte_flow_async_action_handle_create(uint16_t port_id,
 		struct rte_flow_error *error);
 
 /**
- * @warning
- * @b EXPERIMENTAL: this API may change without prior notice.
- *
  * Enqueue indirect action destruction operation.
  * The destroy queue must be the same
  * as the queue on which the action was created.
@@ -6525,9 +6298,6 @@ rte_flow_async_action_handle_destroy(uint16_t port_id,
 		struct rte_flow_error *error);
 
 /**
- * @warning
- * @b EXPERIMENTAL: this API may change without prior notice.
- *
  * Enqueue indirect action update operation.
  * @see rte_flow_action_handle_create
  *
@@ -6564,9 +6334,6 @@ rte_flow_async_action_handle_update(uint16_t port_id,
 		struct rte_flow_error *error);
 
 /**
- * @warning
- * @b EXPERIMENTAL: this API may change without prior notice.
- *
  * Enqueue indirect action query operation.
  *
  * Retrieve action-specific data such as counters.
@@ -6607,9 +6374,6 @@ rte_flow_async_action_handle_query(uint16_t port_id,
 		struct rte_flow_error *error);
 
 /**
- * @warning
- * @b EXPERIMENTAL: this API may change without prior notice.
- *
  * Query and update operational mode.
  *
  * @see rte_flow_action_handle_query_update()
@@ -6621,9 +6385,6 @@ enum rte_flow_query_update_mode {
 };
 
 /**
- * @warning
- * @b EXPERIMENTAL: this API may change without prior notice.
- *
  * Query and/or update indirect flow action.
  * If both query and update not NULL, the function atomically
  * queries and updates indirect action. Query and update are carried in order
@@ -6661,9 +6422,6 @@ rte_flow_action_handle_query_update(uint16_t port_id,
 				    struct rte_flow_error *error);
 
 /**
- * @warning
- * @b EXPERIMENTAL: this API may change without prior notice.
- *
  * Enqueue async indirect flow action query and/or update
  *
  * @param port_id
@@ -6707,9 +6465,6 @@ rte_flow_async_action_handle_query_update(uint16_t port_id, uint32_t queue_id,
 struct rte_flow_action_list_handle;
 
 /**
- * @warning
- * @b EXPERIMENTAL: this API may change without prior notice.
- *
  * Configure INDIRECT_LIST flow action.
  *
  * @see RTE_FLOW_ACTION_TYPE_INDIRECT_LIST
@@ -6729,9 +6484,6 @@ struct rte_flow_action_indirect_list {
 };
 
 /**
- * @warning
- * @b EXPERIMENTAL: this API may change without prior notice.
- *
  * Create an indirect flow action object from flow actions list.
  * The object is identified by a unique handle.
  * The handle has single state and configuration
@@ -6763,9 +6515,6 @@ rte_flow_action_list_handle_create(uint16_t port_id,
 				   struct rte_flow_error *error);
 
 /**
- * @warning
- * @b EXPERIMENTAL: this API may change without prior notice.
- *
  * Async function call to create an indirect flow action object
  * from flow actions list.
  * The object is identified by a unique handle.
@@ -6805,9 +6554,6 @@ rte_flow_async_action_list_handle_create(uint16_t port_id, uint32_t queue_id,
 					 struct rte_flow_error *error);
 
 /**
- * @warning
- * @b EXPERIMENTAL: this API may change without prior notice.
- *
  * Destroy indirect actions list by handle.
  *
  * @param[in] port_id
@@ -6831,9 +6577,6 @@ rte_flow_action_list_handle_destroy(uint16_t port_id,
 				    struct rte_flow_error *error);
 
 /**
- * @warning
- * @b EXPERIMENTAL: this API may change without prior notice.
- *
  * Enqueue indirect action list destruction operation.
  * The destroy queue must be the same
  * as the queue on which the action was created.
@@ -6868,9 +6611,6 @@ rte_flow_async_action_list_handle_destroy
 		 void *user_data, struct rte_flow_error *error);
 
 /**
- * @warning
- * @b EXPERIMENTAL: this API may change without prior notice.
- *
  * Query and/or update indirect flow actions list.
  * If both query and update not NULL, the function atomically
  * queries and updates indirect action. Query and update are carried in order
@@ -6911,9 +6651,6 @@ rte_flow_action_list_handle_query_update(uint16_t port_id,
 					 struct rte_flow_error *error);
 
 /**
- * @warning
- * @b EXPERIMENTAL: this API may change without prior notice.
- *
  * Enqueue async indirect flow actions list query and/or update
  * If both query and update not NULL, the function atomically
  * queries and updates indirect action. Query and update are carried in order
@@ -6963,9 +6700,6 @@ rte_flow_async_action_list_handle_query_update(uint16_t port_id, uint32_t queue_
 					  struct rte_flow_error *error);
 
 /**
- * @warning
- * @b EXPERIMENTAL: this API may change without prior notice.
- *
  * Calculate the hash for a given pattern in a given table as
  * calculated by the HW.
  *
@@ -6994,9 +6728,6 @@ rte_flow_calc_table_hash(uint16_t port_id, const struct rte_flow_template_table 
 			 uint32_t *hash, struct rte_flow_error *error);
 
 /**
- * @warning
- * @b EXPERIMENTAL: this API may change without prior notice.
- *
  * Destination field type for the hash calculation, when encap action is used.
  * The encap field implies the size, meaning XXX_SRC_PORT hash len is 2 bytes,
  * while XXX_NVGRE_FLOW_ID hash len is 1 byte.
@@ -7011,9 +6742,6 @@ enum rte_flow_encap_hash_field {
 };
 
 /**
- * @warning
- * @b EXPERIMENTAL: this API may change without prior notice.
- *
  * Simulate HW hash calculation that is done when an encap action is being used.
  * This hash can be stored in tunnel outer header to improve packet distribution.
  *
@@ -7046,9 +6774,6 @@ rte_flow_calc_encap_hash(uint16_t port_id, const struct rte_flow_item pattern[],
 			 uint8_t *hash, struct rte_flow_error *error);
 
 /**
- * @warning
- * @b EXPERIMENTAL: this API may change without prior notice.
- *
  * Update template table for new flow rules capacity.
  *
  * @param port_id
@@ -7075,9 +6800,6 @@ rte_flow_template_table_resize(uint16_t port_id,
 			       uint32_t nb_rules,
 			       struct rte_flow_error *error);
 /**
- * @warning
- * @b EXPERIMENTAL: this API may change without prior notice.
- *
  * Update *rule* for the new *table* configuration after table resize.
  * Must be called for each *rule* created before *table* resize.
  * If called for *rule* created after *table* resize returns success.
@@ -7111,9 +6833,6 @@ rte_flow_async_update_resized(uint16_t port_id, uint32_t queue,
 			      struct rte_flow_error *error);
 
 /**
- * @warning
- * @b EXPERIMENTAL: this API may change without prior notice.
- *
  * Resume normal operational mode after table was resized and
  * table rules were updated for the new table configuration.
  *

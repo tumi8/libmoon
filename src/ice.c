@@ -1,3 +1,6 @@
+// The ice driver headers (common/tx.h, tx_scalar.h) use rte_write32_wc(), which is still
+// experimental in DPDK 26.11. Allow experimental APIs so that this does not warn.
+#define ALLOW_EXPERIMENTAL_API
 #include <rte_config.h>
 #include <rte_ethdev.h>
 

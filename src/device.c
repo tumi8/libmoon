@@ -1,3 +1,4 @@
+#include <string.h>
 #include <rte_config.h>
 #include <rte_ethdev.h> 
 #include <ethdev_driver.h>
@@ -17,6 +18,18 @@
 #include "device.h"
 #include "timestamping.h"
 #include "lifecycle.h"
+
+// Returns the PCI device of a port, or NULL if the port is not on the PCI bus.
+static struct rte_pci_device* get_pci_device(const struct rte_eth_dev_info* dev_info) {
+	if (dev_info->device == NULL) {
+		return NULL;
+	}
+	const struct rte_bus* bus = rte_dev_bus(dev_info->device);
+	if (bus == NULL || strcmp(rte_bus_name(bus), "pci") != 0) {
+		return NULL;
+	}
+	return RTE_BUS_DEVICE(dev_info->device, struct rte_pci_device);
+}
 
 // default descriptors per queue
 #define DEFAULT_RX_DESCS 512
@@ -147,8 +160,9 @@ int dpdk_configure_device(struct libmoon_device_config* cfg) {
 		}
 	}
 	rc = rte_eth_dev_start(cfg->port);
-	if (RTE_DEV_TO_PCI(dev_info.device)) {
-		registers[cfg->port] = (uint8_t*) RTE_DEV_TO_PCI(dev_info.device)->mem_resource[0].addr;
+	struct rte_pci_device* pci_dev = get_pci_device(&dev_info);
+	if (pci_dev) {
+		registers[cfg->port] = (uint8_t*) pci_dev->mem_resource[0].addr;
 	} else {
 		registers[cfg->port] = NULL;
 	}
@@ -166,8 +180,9 @@ int dpdk_get_pci_function(int port) {
 		printf("could not get eth_dev info\n");
 		return 0;
 	}
-	if (RTE_DEV_TO_PCI(dev_info.device)) {
-		return RTE_DEV_TO_PCI(dev_info.device)->addr.function;
+	struct rte_pci_device* pci_dev = get_pci_device(&dev_info);
+	if (pci_dev) {
+		return pci_dev->addr.function;
 	} else {
 		return 0;
 	}
@@ -199,10 +214,11 @@ uint32_t dpdk_get_pci_id(uint16_t port) {
 		printf("could not get eth_dev info\n");
 		return 0;
 	}
-	if (!RTE_DEV_TO_PCI(dev_info.device)) {
+	struct rte_pci_device* pci_dev = get_pci_device(&dev_info);
+	if (!pci_dev) {
 		return 0;
 	}
-	return RTE_DEV_TO_PCI(dev_info.device)->id.vendor_id << 16 | RTE_DEV_TO_PCI(dev_info.device)->id.device_id;
+	return pci_dev->id.vendor_id << 16 | pci_dev->id.device_id;
 }
 
 uint8_t dpdk_get_socket(uint16_t port) {
@@ -212,18 +228,15 @@ uint8_t dpdk_get_socket(uint16_t port) {
 		printf("could not get eth_dev info\n");
 		return 0;
 	}
-	if (!RTE_DEV_TO_PCI(dev_info.device)) {
+	struct rte_pci_device* pci_dev = get_pci_device(&dev_info);
+	if (!pci_dev) {
 		return 0;
 	}
-	int node = RTE_DEV_TO_PCI(dev_info.device)->device.numa_node;
+	int node = pci_dev->device.numa_node;
 	if (node == -1) {
 		node = 0;
 	}
 	return (uint8_t) node;
-}
-
-uint32_t dpdk_get_rte_queue_stat_cntrs_num() {
-	return RTE_ETHDEV_QUEUE_STAT_CNTRS;
 }
 
 // the following functions are static inline function in header files

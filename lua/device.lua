@@ -674,27 +674,24 @@ int rte_eth_xstats_get_by_id(uint8_t port_id, const uint64_t * ids, uint64_t * v
 
 ]]
 
-local ethStatsType
-
-local function buildEthStatsStruct(n)
-	return ffi.typeof(([[
+-- struct rte_eth_stats. DPDK 26.11 removed the per-queue arrays (q_ipackets etc.),
+-- per-queue counters are only available as xstats now, see dev:getQueueStats().
+local ethStatsType = ffi.typeof([[
 	struct {
-		uint64_t ipackets;  
-		uint64_t opackets;  
-		uint64_t ibytes;    
-		uint64_t obytes;    
+		uint64_t ipackets;  /**< Total number of successfully received packets. */
+		uint64_t opackets;  /**< Total number of successfully transmitted packets.*/
+		uint64_t ibytes;    /**< Total number of successfully received bytes. */
+		uint64_t obytes;    /**< Total number of successfully transmitted bytes. */
+		/**
+		 * Total of Rx packets dropped by the HW,
+		 * because there are no available buffer (i.e. Rx queues are full).
+		 */
 		uint64_t imissed;
-		uint64_t ierrors;   
-		uint64_t oerrors;   
-		uint64_t rx_nombuf; 
-		uint64_t q_ipackets[%d];
-		uint64_t q_opackets[%d];
-		uint64_t q_ibytes[%d];
-		uint64_t q_obytes[%d];
-		uint64_t q_errors[%d];
+		uint64_t ierrors;   /**< Total number of erroneous received packets. */
+		uint64_t oerrors;   /**< Total number of failed transmitted packets. */
+		uint64_t rx_nombuf; /**< Total number of Rx mbuf allocation failures. */
 	}
-	]]):format(n, n, n, n, n))
-end
+]])
 
 --- Get ethernet statistics.
 --- Warning: the exact meaning of the results may vary between NICs, especially when packets are dropped due to full rx queues.
@@ -702,12 +699,37 @@ end
 --- In case of clear-on-read counters, there will be interactions between this function and get[Rx|Tx]Stats
 --- Counting packets at the application-level might be a good idea if you want to support different NICs.
 function dev:getStats()
-	if not ethStatsType then
-		ethStatsType = buildEthStatsStruct(dpdkc.dpdk_get_rte_queue_stat_cntrs_num())
-	end
 	local stats = ethStatsType()
 	dpdkc.rte_eth_stats_get(self.id, stats)
 	return stats
+end
+
+do
+	local queueStatNames = {
+		ipackets = "rx_q%d_packets",
+		ibytes   = "rx_q%d_bytes",
+		opackets = "tx_q%d_packets",
+		obytes   = "tx_q%d_bytes",
+	}
+	local id = ffi.new("uint64_t[1]")
+	local value = ffi.new("uint64_t[1]")
+
+	--- Get the packet and byte counters of a single queue.
+	--- DPDK 26.11 removed the per-queue arrays from struct rte_eth_stats, so they are read from the
+	--- xstats rx_qN_packets, rx_qN_bytes, tx_qN_packets and tx_qN_bytes instead.
+	--- Not all drivers provide these xstats, missing counters are nil.
+	--- @param queue the queue id
+	--- @return table with the fields ipackets, ibytes, opackets and obytes (uint64_t cdata or nil)
+	function dev:getQueueStats(queue)
+		local result = {}
+		for field, name in pairs(queueStatNames) do
+			if dpdkc.rte_eth_xstats_get_id_by_name(self.id, name:format(queue), id) == 0
+			and dpdkc.rte_eth_xstats_get_by_id(self.id, id, value, 1) == 1 then
+				result[field] = value[0]
+			end
+		end
+		return result
+	end
 end
 
 do
@@ -718,9 +740,6 @@ do
 	--- libmoon tries to correct this inconsistency, currently tested with ixgbe, i40e and igb NICs.
 	--- @return packets, bytes
 	function dev:getTxStats()
-		if not ethStatsType then
-			ethStatsType = buildEthStatsStruct(dpdkc.dpdk_get_rte_queue_stat_cntrs_num())
-		end
 		if not stats then
 			stats = ethStatsType()
 		end
@@ -738,9 +757,6 @@ do
 	--- Use dev:getStats() to get the full statistics exposed by DPDK.
 	--- @return packets, bytes
 	function dev:getRxStats()
-		if not ethStatsType then
-			ethStatsType = buildEthStatsStruct(dpdkc.dpdk_get_rte_queue_stat_cntrs_num())
-		end
 		if not stats then
 			stats = ethStatsType()
 		end

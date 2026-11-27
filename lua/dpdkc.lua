@@ -40,10 +40,6 @@ ffi.cdef[[
 	struct mempool {
 	}; // dummy struct, only needed to associate it with a metatable
 
-	typedef void    *RTE_MARKER[0];
-	typedef void    *RTE_MARKER_CACHE_ALIGNED[0] __attribute__((aligned(64)));
-	typedef uint8_t  RTE_MARKER8[0];
-	typedef uint64_t RTE_MARKER64[0];
 	typedef uint64_t rte_iova_t;
 	typedef void (*rte_mbuf_extbuf_free_callback_t)(void *addr, void *opaque);
 	
@@ -67,11 +63,11 @@ ffi.cdef[[
 	struct rte_mbuf {
 		void *buf_addr;           /**< Virtual address of segment buffer. */
 		/**
-		* Next segment of scattered packet.
-		* This field is valid when physical address field is undefined.
-		* Otherwise next pointer in the second cache line will be used.
+		* Physical address of segment buffer.
+		* DPDK is built with RTE_IOVA_IN_MBUF=1 (meson default enable_iova_as_pa=true),
+		* so buf_iova is here and the next pointer is in the second cache line.
 		*/
-		struct rte_mbuf *next;
+		rte_iova_t buf_iova;
 
 		/*
 		* Next 8 bytes are initialised on Rx descriptor rearm,
@@ -197,15 +193,18 @@ ffi.cdef[[
 		*/
 
 		/**
-		* Reserved for dynamic fields
-		* when the next pointer is in first cache line (i.e. RTE_IOVA_IN_MBUF is 0).
+		* Next segment of scattered packet. Must be NULL in the last
+		* segment or in case of non-segmented packet.
+		* Starts the second cache line (offset 64, alignas(RTE_CACHE_LINE_MIN_SIZE) in C).
 		*/
-		// alignas(RTE_CACHE_LINE_MIN_SIZE)
-		uint64_t dynfield2;
+		struct rte_mbuf *next;
 
 		/* fields to support TX offloads */
 		union {
 			uint64_t tx_offload;       /**< combined for easy fetch */
+			/* The C header overlays bit fields l2_len:7, l3_len:9, l4_len:8, tso_segsz:16,
+			 * outer_l3_len:9, outer_l2_len:7 here. LuaJIT has no 64-bit bit fields,
+			 * so they are packed by hand (see packet.lua: l2Len + l3Len * 128). */
 		};
 
 		/** Shared data for external buffer attached to mbuf. See
@@ -227,11 +226,16 @@ ffi.cdef[[
 
 	// device status/info
 	struct rte_eth_link {
-		uint32_t link_speed;
-		uint16_t link_duplex: 1;
-		uint16_t link_autoneg: 1;
-		uint16_t link_status: 1;
-		uint16_t link_connector : 6;
+		union {
+			uint64_t val64; /**< used for atomic64 read/write */
+			struct {
+				uint32_t link_speed;
+				uint16_t link_duplex: 1;
+				uint16_t link_autoneg: 1;
+				uint16_t link_status: 1;
+				uint16_t link_connector : 6;
+			};
+		};
 	};
 
 	struct rte_eth_desc_lim {
@@ -258,17 +262,22 @@ ffi.cdef[[
 		uint16_t nb_queues; /**< Device-preferred number of queues */
 	};
 	struct rte_eth_rxconf {
-		struct rte_eth_thresh rx_thresh; /**< RX ring threshold registers. */
-		uint16_t rx_free_thresh; /**< Drives the freeing of RX descriptors. */
+		struct rte_eth_thresh rx_thresh; /**< Rx ring threshold registers. */
+		uint16_t rx_free_thresh; /**< Drives the freeing of Rx descriptors. */
 		uint8_t rx_drop_en; /**< Drop packets if no descriptors are available. */
 		uint8_t rx_deferred_start; /**< Do not start queue with rte_eth_dev_start(). */
 		uint16_t rx_nseg; /**< Number of descriptions in rx_seg array. */
-		
+		/**
+		 * Share group index in Rx domain and switch domain.
+		 * Non-zero value to enable Rx queue share, zero value disable share.
+		 * PMD is responsible for Rx queue consistency checks to avoid member
+		 * port's configuration contradict to each other.
+		 */
 		uint16_t share_group;
 		uint16_t share_qid; /**< Shared Rx queue ID in group */
 		
 		/**
-			* Per-queue Rx offloads to be set using DEV_RX_OFFLOAD_* flags.
+			* Per-queue Rx offloads to be set using RTE_ETH_RX_OFFLOAD_* flags.
 			* Only offloads set on rx_queue_offload_capa or rx_offload_capa
 			* fields on rte_eth_dev_info structure are allowed to be set.
 			*/
@@ -290,14 +299,14 @@ ffi.cdef[[
 	};
 
 	struct rte_eth_txconf {
-		struct rte_eth_thresh tx_thresh; /**< TX ring threshold registers. */
+		struct rte_eth_thresh tx_thresh; /**< Tx ring threshold registers. */
 		uint16_t tx_rs_thresh; /**< Drives the setting of RS bit on TXDs. */
-		uint16_t tx_free_thresh; /**< Start freeing TX buffers if there are
+		uint16_t tx_free_thresh; /**< Start freeing Tx buffers if there are
 						less free descriptors than this value. */
 
 		uint8_t tx_deferred_start; /**< Do not start queue with rte_eth_dev_start(). */
 		/**
-			* Per-queue Tx offloads to be set  using DEV_TX_OFFLOAD_* flags.
+			* Per-queue Tx offloads to be set  using RTE_ETH_TX_OFFLOAD_* flags.
 			* Only offloads set on tx_queue_offload_capa or tx_offload_capa
 			* fields on rte_eth_dev_info structure are allowed to be set.
 			*/
@@ -312,6 +321,7 @@ ffi.cdef[[
 		uint32_t multi_pools:1; /**< Supports receiving to multiple pools.*/
 		uint32_t offset_allowed:1; /**< Supports buffer offsets. */
 		uint32_t offset_align_log2:4; /**< Required offset alignment. */
+		uint32_t selective_rx:1; /**< Supports discarding segment. */
 		uint16_t max_nseg; /**< Maximum amount of segments to split. */
 		uint16_t reserved; /**< Reserved field. */
 	};
@@ -481,7 +491,6 @@ ffi.cdef[[
 	int rte_vect_set_max_simd_bitwidth(uint16_t bitwidth);
 
 	// stats
-	uint32_t dpdk_get_rte_queue_stat_cntrs_num();
 	int rte_eth_stats_get(uint8_t port_id, void* stats);
 	
 	// checksum offloading
