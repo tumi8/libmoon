@@ -197,7 +197,7 @@ function mod.init()
 	if cfg.pciBlacklist then
 		if type(cfg.pciBlacklist) == "table" then
 			for i, v in ipairs(cfg.pciBlacklist) do
-				argv[#argv + 1] = "-b" .. v
+				argv[#argv + 1] = "--block=" .. v
 			end
 		else
 			log:warn("Need a list for the PCI black list")
@@ -207,7 +207,7 @@ function mod.init()
 	if cfg.pciWhitelist then
 		if type(cfg.pciWhitelist) == "table" then
 			for i, v in ipairs(cfg.pciWhitelist) do
-				argv[#argv + 1] = "-a" .. v
+				argv[#argv + 1] = "--allow=" .. v
 			end
 		else
 			log:warn("Need a list for the PCI white list")
