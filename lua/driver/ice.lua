@@ -21,22 +21,21 @@ dev.packetOverhead				= 24 --byte
 dev.maxPacketRate				= 30 --Mpps
 dev.lineRate 					= 100 --Gbps
 
--- set global rate liming
-function dev:setRate(rate, pktSize)
-	local bwLimit = rate
-
-	-- The rate, which is printed by the stats task does not match the rate, which is set in the rate limiting function.
-	-- Therfore we use rate limting based on packet rate, if the packet size is known
-	if pktSize ~= nil then
-		dpdkc.ice_tx_sched_set_pps_port(self.id, true)
-		bwLimit =  ((bwLimit * 1e6) / ((pktSize+4)*8)) * 1000 * 2 / 1024
-		-- rounding in lua copied from http://lua-users.org/wiki/SimpleRound
-		dpdkc.ice_set_bw_limit(self.id, math.floor(bwLimit+0.5))
-	else
-		dpdkc.ice_tx_sched_set_pps_port(self.id, false)
-		-- rounding in lua copied from http://lua-users.org/wiki/SimpleRound
-		dpdkc.ice_set_bw_limit(self.id, math.floor(1000*bwLimit+0.5))
+-- convert a rate in Mbit/s (incl. CRC) to the kbit/s value for the driver
+function dev:getRateLimitValue(rate)
+	-- The rate limiter runs 5% faster than the driver assumes
+	local kbps = math.floor(rate * 1000 / 1.05 + 0.5)
+	-- The driver encodes rates of about one byte per scheduler clock cycle (3750 Mbit/s) as 0 due to a rounding
+	-- error in ice_sched_calc_wakeup(). The NIC rejects this and keeps the previous limit, so use the next lower value.
+	if kbps >= 3571429 and kbps <= 3571785 then
+		kbps = 3571428
 	end
+	return kbps
+end
+
+-- set global rate limiting
+function dev:setRate(rate)
+	dpdkc.ice_set_bw_limit(self.id, self:getRateLimitValue(rate))
 end
 
 -- remove previous filters and add new filter to direct L2 PTP packets to the specified queue

@@ -26,7 +26,6 @@ SET(FILES
 	src/timestamping_i40e.c
 	src/timestamping_ixgbe.c
 	src/timestamping_igb.c
-	src/tx_scheduler_ice.c
 	src/bytesizedring.cpp
 	src/pktsizedring.cpp
 )

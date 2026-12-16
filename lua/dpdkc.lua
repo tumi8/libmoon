@@ -474,7 +474,7 @@ ffi.cdef[[
 	int rte_eth_dev_mac_addr_add(uint8_t port, void* mac, uint32_t pool);
 	int rte_eth_dev_mac_addr_remove(uint8_t port, void* mac);
 	int rte_eth_macaddr_get(uint16_t port_id, struct ether_addr* mac_addr);
-	int rte_eth_set_queue_rate_limit(uint16_t port_id, uint16_t queue_idx, uint16_t tx_rate);
+	int rte_eth_set_queue_rate_limit(uint16_t port_id, uint16_t queue_idx, uint32_t tx_rate);
 	void rte_eth_dev_info_get(uint16_t port_id, struct rte_eth_dev_info* info);
 	void rte_eth_dev_stop(uint16_t port_id);
 	int rte_eth_dev_fw_version_get(uint16_t port_id, char* fw_version, size_t fw_size);
@@ -534,8 +534,6 @@ ffi.cdef[[
 	// ice bw limiting
 	void ice_set_q_bw_limit(int port, int queue, uint32_t bw);
 	void ice_set_bw_limit(int port, uint32_t bw);
-	void ice_tx_sched_set_pps_queue(int port, int queue, bool pps);
-	void ice_tx_sched_set_pps_port(int port, bool pps);
 
 	// debugging
 	void libmoon_ixgbe_print_timecounter_mask(uint8_t port);

@@ -781,23 +781,12 @@ end
 function txQueue:setRate(rate, pktSize)
 	-- dpdk does not implement per queue rate limiting for e810 cards, so use a custom implementation
 	if(self.dev.customRateLimitPerQueue) then
-		-- Special implementation for E810 NICs
-		-- The rate, which is printed by the stats task does not match the rate, which is set in the rate limiting function.
-		-- Therfore we use packet rate based limting when the packet size is known
-		local bwLimit = rate
-		if pktSize ~= nil then
-			dpdkc.ice_tx_sched_set_pps_queue(self.dev.id, self.qid, true)
-			bwLimit =  ((bwLimit * 1e6) / ((pktSize+4)*8)) * 2 * 1000 / 1024
-			dpdkc.ice_set_q_bw_limit(self.dev.id, self.qid, math.floor(bwLimit+0.5))
-		else
-			dpdkc.ice_tx_sched_set_pps_queue(self.dev.id, self.qid, false)
-			-- rounding in lua copied from http://lua-users.org/wiki/SimpleRound
-			dpdkc.ice_set_q_bw_limit(self.dev.id, self.qid, math.floor(1000*tonumber(bwLimit)+0.5))
-		end
+		dpdkc.ice_set_q_bw_limit(self.dev.id, self.qid, self.dev:getRateLimitValue(tonumber(rate)))
 		return
 	end
 
-	local rc = dpdkc.rte_eth_set_queue_rate_limit(self.id, self.qid, rate)
+	local hwRate = rate
+	local rc = dpdkc.rte_eth_set_queue_rate_limit(self.id, self.qid, hwRate)
 	if rc == -E.NOTSUP then
 		-- fails if doing this from multiple threads
 		-- but that's okay since this is just a crude work-around and the app should be updated for the NIC
@@ -813,7 +802,7 @@ end
 
 function txQueue:setRateMpps(rate, pktSize)
 	pktSize = pktSize or 60
-	self:setRate(rate * (pktSize + 4) * 8)
+	self:setRate(rate * (pktSize + 4) * 8, pktSize)
 end
 
 
