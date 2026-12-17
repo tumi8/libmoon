@@ -78,7 +78,7 @@ local devices = namespaces:get()
 ---   rxQueues optional (default = 1) Number of RX queues to configure 
 ---   txQueues optional (default = 1) Number of TX queues to configure 
 ---   rxDescs optional (default = 512)
----   txDescs optional (default = 1024)
+---   txDescs optional (default = 1024, 8192 for mlx5 NICs)
 ---   numBufs optional (default max(2047, rxDescs * 2 -1))
 ---   bufSize optional (default = 2048)
 ---   speed optional (default = 0/max) Speed in Mbit to negotiate (currently disabled due to DPDK changes)
@@ -110,7 +110,7 @@ function mod.config(args)
 	args.rxQueues = args.rxQueues or 1
 	args.txQueues = args.txQueues or 1
 	args.rxDescs = args.rxDescs or 512
-	args.txDescs = args.txDescs or 1024
+	args.txDescs = args.txDescs or math.min(mod.get(args.port):getDefaultTxDescs(), info.tx_desc_lim.nb_max)
 	args.numBufs = args.numBufs or math.max(2047, args.rxDescs * 2 - 1)
 	args.bufSize = args.bufSize or 2048
 	if args.rxQueues > info.max_rx_queues then
@@ -213,6 +213,7 @@ function mod.config(args)
 	if rc ~= 0 then
 	    log:fatal("Could not configure device %d: error %s", args.port, strError(rc))
 	end
+	memory.setMinDefaultPoolSize(args.txDescs * 2 - 1)
 	local dev = mod.get(args.port)
 	dev.initialized = true
 	if args.rssQueues > 1 then
@@ -470,6 +471,11 @@ function dev:getInfo()
 	local info = ffi.new("struct rte_eth_dev_info")
 	dpdkc.rte_eth_dev_info_get(self.id, info)
 	return info
+end
+
+--- Default number of TX descriptors per queue, can be overridden by drivers.
+function dev:getDefaultTxDescs()
+	return 1024
 end
 
 function dev:getPciId()
@@ -785,8 +791,7 @@ function txQueue:setRate(rate, pktSize)
 		return
 	end
 
-	local hwRate = rate
-	local rc = dpdkc.rte_eth_set_queue_rate_limit(self.id, self.qid, hwRate)
+	local rc = dpdkc.rte_eth_set_queue_rate_limit(self.id, self.qid, rate)
 	if rc == -E.NOTSUP then
 		-- fails if doing this from multiple threads
 		-- but that's okay since this is just a crude work-around and the app should be updated for the NIC

@@ -11,6 +11,14 @@ dev.embeddedTimestampInPacket	= true
 dev.supportsFdir  				= true
 dev.skipSync					= true
 
+dev.txStatsIgnoreCrc			= true
+dev.rxStatsIgnoreCrc			= true
+
+--- The rate limiter sends short packets too slowly if the TX queue is short
+function dev:getDefaultTxDescs()
+	return 8192
+end
+
 --- Function which sets all mlx5 specific values, is automatically called at program startup
 function dev:init()
 	
@@ -76,7 +84,8 @@ function dev:getRxStats()
 	-- sum of all recieved unicast, multicast and broadcast bytes/packets
 	self.rxPkts = (self.xstats[self.uc_pkt_id].value or 0ULL) + (self.xstats[self.mc_pkt_id].value or 0ULL) + (self.xstats[self.bc_pkt_id].value or 0ULL)
 	self.rxBytes =  (self.xstats[self.uc_byte_id].value or 0ULL) + (self.xstats[self.mc_byte_id].value or 0ULL) + (self.xstats[self.bc_byte_id].value or 0ULL)
-	return tonumber(self.rxPkts), tonumber( self.rxBytes)
+	local pkts = tonumber(self.rxPkts)
+	return pkts, tonumber(self.rxBytes) + (self.rxStatsIgnoreCrc and pkts * 4 or 0)
 end
 
 --- Custom RSS Setup for Mellanox ConnectX 6 NICS -> The RETA size can be changed -> use 64

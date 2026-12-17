@@ -160,12 +160,20 @@ local function getPoolFromCache(socket, n, bufSize)
 	return pool
 end
 
+local poolConfig = ns:get("memory-pool-config")
+
+--- Increase the default size of mempools, called when configuring devices.
+--- A pool must be larger than the TX queue: all of its buffers can be in the queue at the same time.
+function mod.setMinDefaultPoolSize(n)
+	poolConfig.defaultSize = math.max(poolConfig.defaultSize or 2047, n)
+end
+
 --- Create a new memory pool.
 --- Memory pools are recycled once the owning task terminates.
 --- Call :retain() for mempools that are passed to other tasks.
 --- A table with named arguments should be used.
 --- @param args A table containing the following named arguments
----	@param n optional (default = 2047), size of the mempool
+---	@param n optional (default = 2 * TX queue size - 1, at least 2047), size of the mempool
 ---	@param func optional, init func, called for each argument
 --- @param	socket optional (default = socket of the calling thread), NUMA association. This cannot be the only argument in the call.
 --- @param	bufSize optional the size of each buffer, can only be used if all other args are passed as well
@@ -189,7 +197,7 @@ function mod.createMemPool(...)
 		end
 	end
 	-- DPDK recommends to use a value of n=2^k - 1 here
-	args.n = args.n or 2047
+	args.n = args.n or poolConfig.defaultSize or 2047
 	args.socket = args.socket or select(2, libmoon.getCore())
 	args.bufSize = args.bufSize or 2048
 	-- TODO: get cached mempool from the mempool pool if possible and use that instead
